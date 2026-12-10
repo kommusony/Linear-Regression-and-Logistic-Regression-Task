@@ -1,307 +1,475 @@
-# 📊 Linear Regression & Logistic Regression – Supervised Machine Learning
+# 🌳 Decision Tree & Random Forest – Machine Learning Projects
 
 ![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white)
 ![Machine Learning](https://img.shields.io/badge/Machine%20Learning-Supervised%20Learning-orange)
-![Linear Regression](https://img.shields.io/badge/Algorithm-Linear%20Regression-success)
-![Logistic Regression](https://img.shields.io/badge/Algorithm-Logistic%20Regression-blueviolet)
-![Scikit-learn](https://img.shields.io/badge/Library-Scikit--learn-orange?logo=scikitlearn&logoColor=white)
-![Jupyter](https://img.shields.io/badge/Environment-Jupyter%20Notebook-orange?logo=jupyter&logoColor=white)
+![Scikit-learn](https://img.shields.io/badge/Scikit--learn-Machine%20Learning-orange?logo=scikitlearn&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-orange?logo=jupyter&logoColor=white)
+![Algorithms](https://img.shields.io/badge/Algorithms-Decision%20Tree%20%7C%20Random%20Forest-success)
 
-**Programming Language:** Python
-
-**Libraries & Frameworks:** Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn
-
-**Algorithms:** Linear Regression, Logistic Regression
-
-**Methods:** Exploratory Data Analysis (EDA), Data Cleaning, Data Preprocessing, Feature Selection, Label Encoding, Feature Scaling, Train-Test Split, Model Training, Prediction, Model Evaluation
-
-**Development Environment:** Jupyter Notebook
+**Programming Language:** Python  
+**Libraries:** Pandas | NumPy | Matplotlib | Seaborn | Scikit-learn  
+**Algorithms:** Decision Tree Regressor | Random Forest Classifier  
+**Datasets:** Housing Price Dataset | Iris Dataset  
+**Techniques:** Data Preprocessing | Exploratory Data Analysis | Train-Test Split | Model Training | Prediction | Model Evaluation | Data Visualization  
+**Environment:** Jupyter Notebook
 
 ---
 
-## 1. Project Overview
+## 📌 1. Project Overview
 
-This project demonstrates the practical implementation of two fundamental supervised machine learning algorithms: **Linear Regression** and **Logistic Regression**, using Python and Scikit-learn.
+This repository contains practical implementations of two tree-based supervised machine learning algorithms: **Decision Tree** and **Random Forest**.
 
-The project focuses on understanding how machine learning algorithms learn patterns from data, identify relationships between input features and target variables, generate predictions, and evaluate model performance.
+The project demonstrates two different machine learning applications using separate datasets:
 
-It covers two different types of supervised learning problems:
+1. **Housing Price Prediction using Decision Tree Regressor:** A regression task that uses housing data to predict continuous numerical values.
+2. **Iris Flower Classification using Random Forest Classifier:** A classification task that uses the Iris dataset to classify flower observations into their respective species.
 
-- **Linear Regression:** Predicts continuous numerical values.
-- **Logistic Regression:** Predicts categorical outcomes through classification.
+The main objective is to understand how decision tree-based algorithms learn patterns from data, make predictions, and evaluate model performance.
 
-Both algorithms are implemented as separate tasks to understand their working principles, preprocessing requirements, training procedures, and evaluation techniques.
+Both implementations follow a structured machine learning workflow, including dataset exploration, preprocessing, model training, prediction, evaluation, and visualization.
 
-## 2. Project Objectives
+## 🎯 2. Project Objectives
 
-- Understand the fundamentals of supervised machine learning.
-- Differentiate between regression and classification.
-- Implement Linear Regression for numerical prediction.
-- Implement Logistic Regression for classification.
-- Perform exploratory data analysis.
-- Identify independent and dependent variables.
-- Handle missing values and duplicate records where required.
-- Apply data preprocessing techniques.
-- Perform feature encoding and scaling where appropriate.
-- Split datasets into training and testing sets.
+- Understand tree-based supervised machine learning algorithms.
+- Implement Decision Tree Regression for housing price prediction.
+- Implement Random Forest Classification for Iris flower classification.
+- Understand the difference between regression and classification.
+- Perform exploratory data analysis (EDA).
+- Explore dataset features and target variables.
+- Prepare datasets for model training.
+- Split data into training and testing sets.
 - Train machine learning models using Scikit-learn.
 - Generate predictions using trained models.
-- Evaluate model performance using appropriate metrics.
-- Visualize and interpret prediction results.
+- Evaluate regression and classification performance.
+- Visualize model results.
+- Understand how decision trees and ensemble learning work.
 
-## 3. Technologies and Tools Used
+## 🛠️ 3. Technologies and Tools
 
-| Category | Technology |
+| Category | Technologies |
 |---|---|
 | Programming Language | Python |
 | Development Environment | Jupyter Notebook |
-| Data Manipulation | Pandas |
-| Numerical Computing | NumPy |
+| Data Analysis | Pandas, NumPy |
 | Data Visualization | Matplotlib, Seaborn |
 | Machine Learning | Scikit-learn |
-| Data Preprocessing | StandardScaler, LabelEncoder |
+| Regression Algorithm | Decision Tree Regressor |
+| Classification Algorithm | Random Forest Classifier |
+| Dataset Format | Excel (`.xls`) |
 | Version Control | Git and GitHub |
 
 ### Python Libraries
 
-- **Pandas:** Used for loading, exploring, cleaning, and manipulating datasets.
-- **NumPy:** Used for numerical computations and array operations.
-- **Matplotlib:** Used for creating visualizations.
-- **Seaborn:** Used for statistical data visualization.
-- **Scikit-learn:** Used for preprocessing, model training, predictions, and evaluation.
-- **Jupyter Notebook:** Used for interactive Python development.
+| Library | Purpose |
+|---|---|
+| Pandas | Loading, exploring, and manipulating datasets |
+| NumPy | Numerical calculations and array operations |
+| Matplotlib | Creating data visualizations |
+| Seaborn | Statistical plots and heatmaps |
+| Scikit-learn | Model building, training, prediction, and evaluation |
 
-## 4. Machine Learning Algorithms
+---
 
-### 4.1 Linear Regression
+# 🌳 4. Project 1 – Housing Price Prediction Using Decision Tree Regressor
 
-**Algorithm Type:** Supervised Learning  
-**Problem Type:** Regression  
-**Output:** Continuous Numerical Value  
-**Scikit-learn Model:** `LinearRegression()`
+![Decision Tree](https://img.shields.io/badge/Algorithm-Decision%20Tree%20Regressor-success)
+![Regression](https://img.shields.io/badge/Problem-Regression-blue)
 
-Linear Regression is a supervised machine learning algorithm used to predict continuous numerical values by identifying the relationship between independent variables and a dependent variable.
+**Dataset:** `housing_price_dataset.xls`  
+**Notebook:** `Decision Tree Regressor (1).ipynb`  
+**Problem Type:** Supervised Regression  
+**Model:** `DecisionTreeRegressor()`
 
-It finds the best-fitting linear relationship between input features and the target variable by minimizing prediction errors.
+### 4.1 Project Description
 
-**Mathematical Representation**
+Decision Tree Regression is a supervised machine learning technique used to predict continuous numerical values.
 
-\[
-\hat{y}=b_0+b_1x
-\]
+A Decision Tree Regressor divides the dataset into smaller groups based on feature conditions. It creates a tree-like structure containing decision nodes and leaf nodes.
 
-Where:
+The model learns decision rules from training data and uses those rules to predict numerical values for unseen observations.
 
-- \(\hat{y}\): Predicted output.
-- \(b_0\): Intercept.
-- \(b_1\): Regression coefficient or slope.
-- \(x\): Independent variable.
+In this project, the Decision Tree Regressor is implemented using a housing price dataset to understand how tree-based regression can be applied to a numerical prediction problem.
 
-For multiple input features:
+### 4.2 How Decision Tree Regression Works
 
-\[
-\hat{y}=b_0+b_1x_1+b_2x_2+\cdots+b_nx_n
-\]
+The algorithm follows a sequence of decisions based on input features.
 
-**Implementation Workflow**
+- The root node represents the initial dataset.
+- Internal nodes represent feature-based splitting conditions.
+- Branches represent the outcomes of those conditions.
+- Leaf nodes provide the final predicted numerical values.
 
-1. Import the required Python libraries.
-2. Load the dataset using Pandas.
-3. Explore the dataset using `head()`, `info()`, and `describe()`.
-4. Check for missing values and duplicate records.
-5. Perform data cleaning and preprocessing where required.
-6. Select independent variables (X) and the dependent variable (y).
-7. Split the dataset using `train_test_split()`.
-8. Initialize the Linear Regression model.
-9. Train the model using `fit()`.
-10. Generate predictions using `predict()`.
-11. Calculate regression evaluation metrics.
-12. Analyze the model coefficients and intercept.
-13. Visualize actual and predicted values.
-14. Test the trained model using new, unseen input data.
+The algorithm selects splits that reduce prediction error according to its chosen splitting criterion.
 
-**Important Methods and Functions**
+### 4.3 Implementation Workflow
+
+**Step 1 – Import Required Libraries**
+
+Import Pandas, NumPy, Matplotlib, Seaborn, and the required Scikit-learn modules.
+
+**Step 2 – Load the Housing Dataset**
+
+Load `housing_price_dataset.xls` using Pandas.
+
+**Step 3 – Explore the Dataset**
+
+- Display initial records.
+- Check the number of rows and columns.
+- Inspect column names and data types.
+- Generate descriptive statistics.
+- Check missing values and duplicate records.
+
+**Step 4 – Data Preprocessing**
+
+- Handle missing values if present.
+- Remove duplicate records if required.
+- Prepare independent features.
+- Identify the numerical target variable.
+- Convert or encode data where necessary.
+
+**Step 5 – Feature and Target Selection**
+
+Separate the dataset into:
+
+- `X` – Independent input features.
+- `y` – Housing price target variable.
+
+**Step 6 – Train-Test Split**
+
+Divide the dataset into training and testing sets using `train_test_split()`.
+
+**Step 7 – Model Initialization**
+
+Create a Decision Tree Regressor using Scikit-learn.
+
+```python
+from sklearn.tree import DecisionTreeRegressor
+
+model = DecisionTreeRegressor(random_state=42)
+```
+
+**Step 8 – Model Training**
+
+Train the model using the training dataset.
+
+```python
+model.fit(X_train, y_train)
+```
+
+**Step 9 – Prediction**
+
+Generate housing price predictions using the testing dataset.
+
+```python
+y_pred = model.predict(X_test)
+```
+
+**Step 10 – Model Evaluation**
+
+Evaluate regression performance using suitable regression metrics.
+
+**Step 11 – Visualization**
+
+Compare actual and predicted housing price values using appropriate plots.
+
+### 4.4 Important Methods and Functions
 
 | Method / Function | Purpose |
 |---|---|
-| `pd.read_csv()` | Load the dataset |
+| `pd.read_excel()` | Load Excel dataset |
 | `head()` | Display initial records |
-| `info()` | Understand dataset structure |
+| `info()` | Inspect dataset structure |
 | `describe()` | Generate statistical summary |
 | `isnull().sum()` | Identify missing values |
 | `drop_duplicates()` | Remove duplicate records |
-| `train_test_split()` | Split training and testing data |
-| `LinearRegression()` | Initialize regression model |
+| `train_test_split()` | Divide training and testing data |
+| `DecisionTreeRegressor()` | Initialize regression model |
 | `fit()` | Train the model |
-| `predict()` | Generate predictions |
+| `predict()` | Generate numerical predictions |
 | `mean_absolute_error()` | Calculate MAE |
 | `mean_squared_error()` | Calculate MSE |
-| `r2_score()` | Calculate R² score |
+| `r2_score()` | Calculate R² Score |
 
-**Evaluation Metrics**
+### 4.5 Regression Evaluation Metrics
 
 | Metric | Description |
 |---|---|
-| MAE | Measures the average absolute difference between actual and predicted values. |
+| MAE | Measures the average absolute prediction error. |
 | MSE | Measures the average squared prediction error. |
 | RMSE | Represents prediction error in the target variable's original unit. |
-| R² Score | Indicates the proportion of target variation explained by the model. |
+| R² Score | Measures how much variation in the target is explained by the model. |
 
-**Visualizations**
+### 4.6 Project Outcome
 
-- Actual vs. Predicted Values
-- Regression Line Plot, where applicable
-- Residual Analysis, where applicable
+This task demonstrates how a Decision Tree Regressor can learn decision rules from housing data and generate numerical predictions.
 
-### 4.2 Logistic Regression
+The implementation focuses on understanding tree-based regression, prediction errors, and regression model evaluation.
 
-**Algorithm Type:** Supervised Learning  
-**Problem Type:** Classification  
-**Output:** Categorical Class or Label  
-**Scikit-learn Model:** `LogisticRegression()`
+---
 
-Logistic Regression is a supervised machine learning algorithm used primarily for classification problems.
+# 🌲 5. Project 2 – Iris Flower Classification Using Random Forest Classifier
 
-It estimates the probability that an observation belongs to a particular class. For binary classification, the sigmoid function converts the model's output into a probability between 0 and 1.
+![Random Forest](https://img.shields.io/badge/Algorithm-Random%20Forest%20Classifier-blueviolet)
+![Classification](https://img.shields.io/badge/Problem-Classification-success)
 
-**Sigmoid Function**
+**Dataset:** `iris_dataset.xls`  
+**Notebook:** `Random Forest Classifier (1).ipynb`  
+**Problem Type:** Supervised Classification  
+**Model:** `RandomForestClassifier()`
 
-\[
-\sigma(z)=\frac{1}{1+e^{-z}}
-\]
+### 5.1 Project Description
 
-Where:
+Random Forest is a supervised machine learning algorithm based on ensemble learning.
 
-- \(z\): Linear combination of input features and model coefficients.
-- \(e\): Euler's mathematical constant.
-- \(\sigma(z)\): Predicted probability.
+It combines multiple Decision Trees to improve prediction performance and reduce the limitations of relying on a single tree.
 
-**Implementation Workflow**
+Each tree contributes to the final prediction. For classification, the Random Forest model generally uses majority voting among the individual trees.
 
-1. Import the required Python libraries.
-2. Load the classification dataset.
-3. Explore the dataset structure and statistical information.
-4. Identify independent features and the target variable.
-5. Check for missing values and duplicate records.
-6. Handle missing values where required.
-7. Convert categorical data into numerical representations where necessary.
-8. Apply `LabelEncoder` when appropriate.
-9. Separate independent variables (X) and dependent variable (y).
-10. Split the dataset using `train_test_split()`.
-11. Apply `StandardScaler` where appropriate.
-12. Initialize the Logistic Regression model.
-13. Train the model using `fit()`.
-14. Generate predictions using `predict()`.
-15. Compare actual and predicted class labels.
-16. Evaluate the model using classification metrics.
-17. Visualize the confusion matrix and model performance.
+In this project, the Random Forest Classifier is implemented using the Iris dataset to classify flower observations into their respective species.
 
-**Important Methods and Functions**
+### 5.2 Understanding the Iris Dataset
+
+The Iris dataset is a well-known classification dataset used in machine learning.
+
+It contains measurements of iris flowers and their corresponding species labels.
+
+The commonly used Iris dataset includes four numerical measurements:
+
+| Feature | Description |
+|---|---|
+| Sepal Length | Length of the sepal |
+| Sepal Width | Width of the sepal |
+| Petal Length | Length of the petal |
+| Petal Width | Width of the petal |
+
+**Classification Target:**
+
+The standard Iris dataset contains three flower species:
+
+- Setosa
+- Versicolor
+- Virginica
+
+The classifier learns patterns from flower measurements to predict the corresponding species.
+
+### 5.3 How Random Forest Works
+
+Random Forest combines multiple decision trees to make a final prediction.
+
+Its general process includes:
+
+1. Creating multiple training samples through bootstrap sampling.
+2. Building individual decision trees using randomly selected features.
+3. Generating predictions from each tree.
+4. Combining predictions through majority voting for classification.
+5. Producing the final predicted class.
+
+This ensemble approach can provide more stable predictions than relying on a single decision tree.
+
+### 5.4 Implementation Workflow
+
+**Step 1 – Import Required Libraries**
+
+Import Pandas, NumPy, Matplotlib, Seaborn, and the required Scikit-learn modules.
+
+**Step 2 – Load the Iris Dataset**
+
+Load `iris_dataset.xls` using Pandas.
+
+**Step 3 – Explore the Dataset**
+
+- Display the first few records.
+- Inspect dataset dimensions.
+- Check column names and data types.
+- Generate statistical summaries.
+- Identify missing values and duplicate records.
+- Explore the distribution of flower species.
+
+**Step 4 – Data Preprocessing**
+
+- Check and handle missing values if present.
+- Remove duplicates where appropriate.
+- Separate numerical features and classification labels.
+- Encode categorical target labels if necessary.
+
+**Step 5 – Feature and Target Selection**
+
+Separate the dataset into:
+
+- `X` – Flower measurement features.
+- `y` – Flower species target.
+
+**Step 6 – Train-Test Split**
+
+Divide the dataset into training and testing sets using `train_test_split()`.
+
+**Step 7 – Model Initialization**
+
+Create a Random Forest Classifier.
+
+```python
+from sklearn.ensemble import RandomForestClassifier
+
+model = RandomForestClassifier(random_state=42)
+```
+
+**Step 8 – Model Training**
+
+Train the classifier using the training data.
+
+```python
+model.fit(X_train, y_train)
+```
+
+**Step 9 – Prediction**
+
+Generate predicted flower species using the testing dataset.
+
+```python
+y_pred = model.predict(X_test)
+```
+
+**Step 10 – Model Evaluation**
+
+Evaluate classification performance using accuracy, confusion matrix, precision, recall, and F1-score.
+
+**Step 11 – Visualization**
+
+Visualize classification performance using a confusion matrix heatmap and other suitable plots.
+
+### 5.5 Important Methods and Functions
 
 | Method / Function | Purpose |
 |---|---|
-| `pd.read_csv()` | Load the dataset |
+| `pd.read_excel()` | Load Excel dataset |
 | `head()` | Display initial records |
-| `info()` | Understand dataset structure |
+| `info()` | Inspect dataset structure |
 | `describe()` | Generate statistical summary |
 | `isnull().sum()` | Identify missing values |
 | `drop_duplicates()` | Remove duplicate records |
-| `LabelEncoder()` | Encode categorical labels |
-| `train_test_split()` | Split training and testing data |
-| `StandardScaler()` | Standardize numerical features |
-| `LogisticRegression()` | Initialize classification model |
+| `train_test_split()` | Divide training and testing data |
+| `RandomForestClassifier()` | Initialize classification model |
 | `fit()` | Train the model |
-| `predict()` | Predict class labels |
-| `accuracy_score()` | Calculate accuracy |
-| `confusion_matrix()` | Display classification results |
+| `predict()` | Predict flower species |
+| `accuracy_score()` | Calculate classification accuracy |
+| `confusion_matrix()` | Generate confusion matrix |
 | `classification_report()` | Generate precision, recall, and F1-score |
 
-**Evaluation Metrics**
+### 5.6 Classification Evaluation Metrics
 
 | Metric | Description |
 |---|---|
-| Accuracy | Measures the proportion of correctly classified observations. |
-| Precision | Measures how many positive predictions are actually positive. |
-| Recall | Measures how many actual positive observations are correctly identified. |
+| Accuracy | Proportion of correctly classified observations. |
+| Precision | Measures the correctness of positive predictions for a class. |
+| Recall | Measures how many actual observations of a class are correctly identified. |
 | F1-Score | Harmonic mean of precision and recall. |
-| Confusion Matrix | Displays correct and incorrect classification counts. |
+| Confusion Matrix | Displays correct and incorrect classification counts by class. |
 
-**Visualizations**
+### 5.7 Project Outcome
 
-- Confusion Matrix Heatmap
-- Actual vs. Predicted Class Comparison
-- Classification Performance Visualization
+This task demonstrates how an ensemble of decision trees can classify Iris flower observations using their numerical measurements.
 
-## 5. Overall Machine Learning Workflow
+The implementation focuses on understanding ensemble learning, multi-class classification, prediction, and classification model evaluation.
 
-The project follows a structured machine learning workflow:
+---
 
-| Stage | Description |
-|---|---|
-| Problem Understanding | Identify the regression or classification problem. |
-| Data Collection | Load the selected dataset. |
-| Data Exploration | Understand dataset structure and statistical information. |
-| Data Cleaning | Check missing values and duplicate records. |
-| Data Preprocessing | Prepare numerical and categorical features. |
-| Feature Selection | Identify input features and target variable. |
-| Data Splitting | Divide data into training and testing sets. |
-| Model Building | Initialize the selected algorithm. |
-| Model Training | Train the model using training data. |
-| Prediction | Generate predictions using test data. |
-| Evaluation | Calculate appropriate performance metrics. |
-| Visualization | Interpret model performance using plots. |
+## ⚖️ 6. Decision Tree vs. Random Forest
 
-## 6. Linear Regression vs. Logistic Regression
-
-| Feature | Linear Regression | Logistic Regression |
+| Feature | Decision Tree | Random Forest |
 |---|---|---|
-| Problem Type | Regression | Classification |
-| Output | Continuous numerical value | Class label or probability |
-| Main Purpose | Predict numerical values | Predict categories |
-| Model | `LinearRegression()` | `LogisticRegression()` |
-| Function | Linear equation | Sigmoid function (binary case) |
-| Evaluation | MAE, MSE, RMSE, R² | Accuracy, Precision, Recall, F1 |
-| Example | Salary or price prediction | Pass/fail or spam detection |
+| Algorithm Type | Tree-based learning | Ensemble learning |
+| Model Structure | Single decision tree | Multiple decision trees |
+| Prediction | Based on one tree | Combined tree predictions |
+| Main Advantage | Easy to understand and interpret | Combines multiple trees for more stable predictions |
+| Potential Limitation | Can overfit training data | More computationally expensive |
+| Application in This Project | Housing Price Regression | Iris Flower Classification |
+| Scikit-learn Class | `DecisionTreeRegressor` | `RandomForestClassifier` |
 
-## 7. Model Evaluation and Interpretation
+## 🔄 7. Overall Machine Learning Workflow
 
-Model evaluation helps determine how effectively a trained model performs on unseen data.
-
-**Linear Regression Evaluation**
-
-- Compare actual and predicted numerical values.
-- Calculate MAE, MSE, and RMSE.
-- Interpret the R² score.
-- Analyze coefficients and intercept.
-- Examine prediction errors.
-
-**Logistic Regression Evaluation**
-
-- Compare actual and predicted class labels.
-- Calculate accuracy, precision, recall, and F1-score.
-- Analyze the confusion matrix.
-- Identify correct and incorrect predictions.
-- Interpret classification performance.
-
-The evaluation metrics are selected according to the type of machine learning problem.
-
-## 8. Repository Structure
+Both projects follow the general machine learning lifecycle:
 
 ```text
-Linear-Regression-and-Logistic-Regression-Task/
+        Problem Understanding
+                 |
+                 v
+           Dataset Loading
+                 |
+                 v
+       Exploratory Data Analysis
+                 |
+                 v
+          Data Preprocessing
+                 |
+                 v
+        Feature and Target Split
+                 |
+                 v
+            Train-Test Split
+                 |
+                 v
+           Model Initialization
+                 |
+                 v
+             Model Training
+                 |
+                 v
+               Prediction
+                 |
+                 v
+            Model Evaluation
+                 |
+                 v
+       Visualization and Analysis
+                 |
+                 v
+             Final Results
+```
+
+## 📊 8. Results and Model Evaluation
+
+The two implementations use different evaluation metrics because they solve different types of problems.
+
+### Decision Tree Regressor
+
+- Mean Absolute Error (MAE)
+- Mean Squared Error (MSE)
+- Root Mean Squared Error (RMSE)
+- R² Score
+- Actual vs. predicted numerical values
+
+### Random Forest Classifier
+
+- Accuracy
+- Confusion Matrix
+- Precision
+- Recall
+- F1-Score
+- Actual vs. predicted class labels
+
+**Note:** Actual model scores should be added from the executed notebook outputs. No numerical performance results are assumed in this README.
+
+## 📁 9. Repository Structure
+
+```text
+Decision-Tree-and-Random-Forest-Task/
 │
-├── Linear Regression/
-│   └── Linear Regression implementation files
+├── Decision Tree/
 │
-├── Logistic Regression/
-│   └── Logistic Regression implementation files
+├── Random Forest/
 │
-├── Linear and Logistic regression task.zip
+├── Decision Tree Regressor (1).ipynb
+│
+├── Random Forest Classifier (1).ipynb
+│
+├── housing_price_dataset.xls
+│
+├── iris_dataset.xls
 │
 └── README.md
 ```
 
-## 9. Installation and Setup
+## ⚙️ 10. Installation and Setup
 
 ### Prerequisites
 
@@ -309,97 +477,103 @@ Linear-Regression-and-Logistic-Regression-Task/
 - Jupyter Notebook
 - Git
 
-### Step 1: Clone the Repository
+### Step 1 – Clone the Repository
 
 ```bash
-git clone https://github.com/kommusony/Linear-Regression-and-Logistic-Regression-Task.git
+git clone https://github.com/kommusony/Decision-Tree-and-Random-Forest-Task.git
 ```
 
-### Step 2: Navigate to the Project Directory
+### Step 2 – Navigate to the Project Folder
 
 ```bash
-cd Linear-Regression-and-Logistic-Regression-Task
+cd Decision-Tree-and-Random-Forest-Task
 ```
 
-### Step 3: Install Required Libraries
+### Step 3 – Install Required Libraries
 
 ```bash
-pip install pandas numpy matplotlib seaborn scikit-learn jupyter
+pip install pandas numpy matplotlib seaborn scikit-learn xlrd jupyter
 ```
 
-### Step 4: Launch Jupyter Notebook
+### Step 4 – Launch Jupyter Notebook
 
 ```bash
 jupyter notebook
 ```
 
-### Step 5: Run the Project
+### Step 5 – Run the Projects
 
-- Open the `Linear Regression` folder.
-- Open the `Logistic Regression` folder.
-- Select the relevant notebook.
-- Execute the notebook cells sequentially.
+**For Decision Tree Regression:**
 
-## 10. Key Concepts Practiced
+Open `Decision Tree Regressor (1).ipynb` and execute the notebook cells sequentially.
+
+**For Random Forest Classification:**
+
+Open `Random Forest Classifier (1).ipynb` and execute the notebook cells sequentially.
+
+Ensure the corresponding Excel dataset files are available in the paths expected by the notebooks.
+
+## 💡 11. Key Concepts Practiced
 
 - Supervised Machine Learning
 - Regression and Classification
-- Exploratory Data Analysis (EDA)
+- Decision Tree Algorithms
+- Ensemble Learning
+- Random Forest Algorithm
+- Exploratory Data Analysis
 - Data Cleaning and Preprocessing
-- Missing Value Handling
-- Duplicate Detection
-- Feature Selection
-- Label Encoding
-- Feature Scaling
+- Feature and Target Selection
 - Train-Test Split
 - Model Training and Prediction
 - Regression Evaluation Metrics
 - Classification Evaluation Metrics
+- Confusion Matrix
 - Data Visualization
 - Model Interpretation
 
-## 11. Learning Outcomes
+## 🎓 12. Learning Outcomes
 
-Through this project, I gained practical experience in:
+Through these implementations, I gained practical experience in:
 
-- Understanding two important supervised machine learning algorithms.
-- Identifying regression and classification problems.
-- Working with datasets using Pandas and NumPy.
-- Preparing datasets for machine learning.
-- Applying preprocessing techniques.
-- Building and training models using Scikit-learn.
-- Evaluating models using appropriate performance metrics.
-- Visualizing and interpreting prediction results.
+- Understanding tree-based machine learning algorithms.
+- Building a Decision Tree Regressor for numerical prediction.
+- Building a Random Forest Classifier for multi-class classification.
+- Understanding the working principles of ensemble learning.
+- Loading and exploring Excel datasets using Pandas.
+- Preparing data for machine learning.
+- Training and testing models using Scikit-learn.
+- Evaluating regression and classification models.
+- Interpreting model predictions and evaluation results.
 - Understanding the end-to-end machine learning workflow.
 
-## 12. Future Enhancements
+## 🚀 13. Future Enhancements
 
-- Experiment with additional real-world datasets.
-- Compare Linear Regression with Ridge and Lasso Regression.
-- Compare Logistic Regression with Decision Tree, KNN, and Random Forest.
+- Implement Decision Tree Classification.
+- Implement Random Forest Regression.
+- Compare Decision Tree and Random Forest performance on the same datasets.
+- Experiment with different tree depths and model parameters.
 - Perform hyperparameter tuning using GridSearchCV.
-- Apply cross-validation for reliable evaluation.
-- Implement preprocessing and model training pipelines.
-- Save trained models using Joblib or Pickle.
-- Develop interactive applications using Streamlit or Gradio.
+- Apply cross-validation.
+- Analyze feature importance.
+- Save trained models using Joblib.
+- Build interactive prediction applications using Streamlit or Gradio.
 
-## 13. Author
+## 👩‍💻 14. Author
 
-**Sony Kommu**
-
+**Sony Kommu**  
 Artificial Intelligence and Machine Learning
 
-- **GitHub:** [kommusony](https://github.com/kommusony)
+- **GitHub:** [github.com/kommusony](https://github.com/kommusony)
 - **LinkedIn:** [Sony Kommu](https://www.linkedin.com/in/kommu-sony-b02544335/)
 
-## 14. Acknowledgement
+## ⭐ 15. Acknowledgement
 
-This project was completed as part of hands-on machine learning practice and algorithm-based learning tasks.
+This project was completed as part of hands-on machine learning and algorithm-based practice.
 
-It helped strengthen my understanding of supervised learning, data preprocessing, model development, and performance evaluation using Python and Scikit-learn.
+It helped strengthen my understanding of tree-based algorithms, ensemble learning, regression, classification, data preprocessing, model training, and performance evaluation using Python and Scikit-learn.
 
 ---
 
-**Learning Machine Learning Through Practical Implementation 🚀**
+**Learning Machine Learning Through Practical Implementation! 🚀**
 
-⭐ If you find this repository useful, consider giving it a star!
+If you find this repository useful, please consider giving it a ⭐.
